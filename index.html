@@ -7,9 +7,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Neil Thella — Portfolio</title>
   <meta name="description" content="Portfolio of Neil Thella: creator of the Robotics Camp and Circuits Camp curricula for aspiring engineers.">
-  <script src="theme.js"></script>
+  <script src="theme.js?v=ping1"></script>
   <style>html { background: #f9f7f4; } html[data-theme="box"] { background: #17110d; }</style>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=color1">
 </head>
 <body>
   <script src="nav.js"></script>
@@ -57,8 +57,23 @@
         </a>
       </div>
     </section>
+
+    <hr class="divider">
+
+    <section id="contact">
+      <h2 class="hand">get in touch</h2>
+      <form class="contact-form" id="contact-form">
+        <label>Name <input name="name" maxlength="100" autocomplete="name" required></label>
+        <label>Email <input name="email" type="email" maxlength="200" autocomplete="email" required></label>
+        <label>Message <textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+        <input class="contact-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn secondary" type="submit">Send</button>
+        <p class="contact-status" role="status"></p>
+      </form>
+    </section>
   </main>
 
-  <script src="footer.js"></script>
+  <script src="footer.js?v=mail1"></script>
+  <script src="contact.js?v=1"></script>
 </body>
 </html>

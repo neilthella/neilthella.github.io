@@ -4,7 +4,7 @@
 // every page's footer at once.
 (function () {
   var year = new Date().getFullYear();
-  var email = "neil.the.20@gmail.com";
+  var email = "hello@nthella.com";
 
   var mailIcon =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
@@ -19,6 +19,9 @@
         '<a class="footer-mail" href="mailto:' + email + '" aria-label="Email">' + mailIcon + "</a>" +
       "</div>" +
       '<p class="footer-disclaimer">Disclosure: This web interface was designed with AI-assistance, however the workshop materials published on this website are handmade from years of actual workshops and summer camps (NOT LLM or AI-assisted). Do not re-publish materials without permission.</p>' +
-    "</div></footer>"
+    "</div></footer>" +
+    '<p class="footer-inner" style="margin-top:-18px; padding-top:0; font-family:var(--mono); font-size:0.85rem">' +
+      '<a href="https://neilthella.com/blog/">Read my blog</a> (server is not hosted 24/7)' +
+    "</p>"
   );
 })();

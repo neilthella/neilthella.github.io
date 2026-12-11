@@ -452,6 +452,16 @@ section .section-sub {
 
 .contact-list a:hover { border-color: var(--accent); color: var(--accent); }
 
+.contact-form { display: flex; flex-direction: column; gap: 12px; max-width: 480px; font-family: var(--mono); }
+.contact-form label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; }
+.contact-form input, .contact-form textarea {
+  font: inherit; font-size: 1rem; color: var(--text); background: var(--bg-card);
+  border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px;
+}
+.contact-form textarea { resize: vertical; }
+.contact-form button { align-self: flex-start; cursor: pointer; }
+.contact-form .contact-trap { position: absolute; left: -9999px; }
+
 footer {
   border-top: 1px dashed var(--border);
 }

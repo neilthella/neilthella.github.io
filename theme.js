@@ -35,3 +35,14 @@
 
   apply(saved());
 })();
+
+// On the GitHub Pages copy, move visitors to neilthella.com when that server is online.
+// If the check fails (server off, no network), they simply stay here.
+(function () {
+  if (location.hostname !== "neilthella.github.io") return;
+  fetch("https://neilthella.com/ping", { cache: "no-store" }).then(function (response) {
+    if (response.status !== 204) return;
+    var page = location.pathname.replace(/^\/+/, "");
+    location.replace("https://neilthella.com/portfolio/" + page + location.search + location.hash);
+  }).catch(function () {});
+})();
