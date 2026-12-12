@@ -1077,10 +1077,10 @@ html[data-theme="box"] .placeholder,
 html[data-theme="box"] .btn.secondary,
 html[data-theme="box"] .contact-list a {
   background: var(--board), var(--bg-card);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+  box-shadow: none;
 }
 
-html[data-theme="box"] .btn.primary { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45); }
+html[data-theme="box"] .btn.primary { box-shadow: none; }
 
 /* chalkboard navbar: no fill, a cardboard cutout behind the current page */
 html[data-theme="box"] nav {
@@ -1098,7 +1098,7 @@ html[data-theme="box"] .nav-inner .brand {
   font-weight: 400;
   font-size: 1.3rem;
   letter-spacing: 0.5px;
-  text-shadow: 0 0 2px rgba(255, 255, 255, 0.3);
+  text-shadow: none;
 }
 
 html[data-theme="box"] .nav-links a {
@@ -1106,15 +1106,15 @@ html[data-theme="box"] .nav-links a {
   isolation: isolate;
   padding: 5px 15px;
   color: rgba(247, 241, 230, 0.72);
-  text-shadow: 0 0 2px rgba(255, 255, 255, 0.25);
+  text-shadow: none;
 }
 
 html[data-theme="box"] .nav-links a:hover { color: #fff; }
 
 html[data-theme="box"] .nav-links a.active {
   color: #fff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55));
+  text-shadow: none;
+  filter: none;
 }
 
 html[data-theme="box"] .nav-links a.active::before {
@@ -1139,7 +1139,7 @@ html[data-theme="box"] .module-art {
   background: #efe3cc;
   border-radius: 6px;
   padding: 5px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  box-shadow: none;
 }
 
 html[data-theme="box"] .bt-wire { stroke: #eadcc3; }
@@ -1188,7 +1188,7 @@ html[data-theme="wrench"] .quote-box,
 html[data-theme="wrench"] .contact-list a {
   background: #fff;
   border-color: var(--border);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 6px 14px rgba(40, 55, 70, 0.1);
+  box-shadow: none;
 }
 
 html[data-theme="wrench"] .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -1248,7 +1248,7 @@ html[data-theme="wrench"] .home-desk { display: block; }
   background:
     radial-gradient(ellipse at 50% 0%, #ffffff 0%, #fbfcfc 60%, #f3f5f6 100%);
   border: 1px solid #e4e8eb;
-  box-shadow: 0 22px 40px -22px rgba(40, 55, 70, 0.35), inset 0 -10px 24px -14px rgba(40, 55, 70, 0.18);
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -1281,7 +1281,7 @@ html[data-theme="wrench"] .home-desk { display: block; }
   background: #fff;
   border: 1.5px solid #c9d0d6;
   border-radius: 6px;
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.03), 0 10px 18px -6px rgba(40, 55, 70, 0.28);
+  box-shadow: none;
   padding: 1.6cqw 1.8cqw;
   color: var(--text);
   /* cqw can't resolve against the container itself, so size text on the children */
@@ -1394,7 +1394,7 @@ html[data-theme="wrench"] .home-desk { display: block; }
   opacity: 0.9;
 }
 .d-pencil { position: absolute; left: calc(7.5cqw - 1.2cqw); top: -1cqw; width: 2.4cqw; height: 12cqw; transform: rotate(65deg); opacity: 0.95; }
-.d-screw { position: absolute; width: 1.4cqw; height: 1.4cqw; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #b7bfc6); border: 1px solid #9aa3aa; box-shadow: 0 1px 2px rgba(0,0,0,0.25); }
+.d-screw { position: absolute; width: 1.4cqw; height: 1.4cqw; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #b7bfc6); border: 1px solid #9aa3aa; box-shadow: none; }
 .d-screw::after { content: ""; position: absolute; left: 12%; right: 12%; top: 46%; height: 8%; background: #78828a; transform: rotate(30deg); }
 
 .d-help { text-align: center; margin: -36px 0 52px; font-family: var(--mono); font-size: 0.8rem; color: var(--text-faint); }
@@ -1784,7 +1784,7 @@ html[data-theme="box"] .mb-code { background: rgba(0, 0, 0, 0.25); }
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    box-shadow: 0 6px 16px -8px rgba(40, 55, 70, 0.3);
+    box-shadow: none;
   }
 
   /* the bench replaces the inline pictures and lab outputs on wide screens */
