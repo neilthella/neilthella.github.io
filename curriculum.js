@@ -29,11 +29,14 @@
 // the top, the active tab follows the scroll position, and clicking a tab
 // scrolls to that day. Set the frame height with .curriculum-box.scrolling
 // in styles.css.
+// `options.hideTabs` (optional): for a single-day box embedded elsewhere; hides
+// the tab bar and day heading and shows just that day's resources.
 // Call this once per page, after the target element exists in the DOM.
 function renderCurriculumNav(elId, days, options) {
   var el = document.getElementById(elId);
   if (!el) return;
   var scrollMode = !!(options && options.scroll);
+  if (options && options.hideTabs) el.classList.add("no-tabs");
   var current = 0;
   var selectDay = function () {};
   var format = "view"; // "view" = Slides/PDF, "office" = PPTX/DOCX, "open" = ODP/ODT

@@ -8,13 +8,14 @@
   <title>Neil Thella — Portfolio</title>
   <meta name="description" content="Portfolio of Neil Thella: creator of the Robotics Camp and Circuits Camp curricula for aspiring engineers.">
   <script src="theme.js?v=ping1"></script>
-  <style>html { background: #f9f7f4; } html[data-theme="box"] { background: #17110d; }</style>
+  <style>html { background: #f9f7f4; } html[data-theme="box"] { background: #17110d; } html[data-theme="wrench"] { background: #ffffff; }</style>
   <link rel="stylesheet" href="styles.css?v=color1">
 </head>
 <body>
   <script src="nav.js"></script>
 
   <main>
+    <div class="home-plain">
     <div class="hero">
       <div class="kicker">Circuits &middot; Robotics &middot; Algorithms &middot; Physics</div>
       <h1>Neil Thella</h1>
@@ -23,13 +24,12 @@
       <!-- <p class="version">portfolio &middot; fall 2026</p> -->
       <div class="cta-row">
         <a class="btn secondary" href="#camps">See my curricula</a>
-        <a class="btn secondary" href="#contact">Get in touch</a>
+        <a class="btn secondary" href="contact.html">Get in touch</a>
       </div>
     </div>
 
     <section class="abstract">
       <p><span class="label">Hey there, I'm Neil.</span>
-        <!-- PLACEHOLDER: rewrite this in your own voice -->
          After hosting unforgettable workshops these past 4 years, I've decided to publicly share my comprehensive curriculum for <a href="robotics-camp.html">Robotics</a> and <a href="circuits-camp.html">Circuits</a> camps/workshops.
 <br><br>
         Now, you can inspire people! Each "box" is a comprehensive playbook in running your own camp from collecting applications to running the awards ceremony. Everything is absolutely free for you to use so you can put your donations toward causes that matter. I also am available to provide additional support & training.
@@ -46,34 +46,104 @@
         <a class="camp-card" href="robotics-camp.html">
           <div class="kicker">The Competition Rush</div>
           <h3>LEGO Robotics Camp</h3>
-          <p><!-- PLACEHOLDER teaser --> Students apply a modified design thinking process to complete robot missions by learning to code and apply abstract reasoning in developing attachments. They will prepare to compete in an FLL-style mock-tournament that showcases your camp and builds community.</p>
+          <p>Students apply a modified design thinking process to complete robot missions by learning to code and apply abstract reasoning in developing attachments. They will prepare to compete in an FLL-style mock-tournament that showcases your camp and builds community.</p>
           <span class="go">→ view curriculum</span>
         </a>
         <a class="camp-card" href="circuits-camp.html">
           <div class="kicker">Engineering and Presenting</div>
           <h3>ESP32 Circuits Camp</h3>
-          <p><!-- PLACEHOLDER teaser -->Students will learn how to wire and code core ESP32 components together including LEDs, resistors, sensors and buttons in five sessions or less. After being assigned a real-world problem, this will culminate in a final project & presentation where their circuit functions as a tangible prototype for a larger-scale solution.</p>
+          <p>Students will learn how to wire and code core ESP32 components together including LEDs, resistors, sensors and buttons in five sessions or less. After being assigned a real-world problem, this will culminate in a final project & presentation where their circuit functions as a tangible prototype for a larger-scale solution.</p>
           <span class="go">→ view curriculum</span>
         </a>
       </div>
     </section>
 
-    <hr class="divider">
+    </div>
 
-    <section id="contact">
-      <h2 class="hand">get in touch</h2>
-      <form class="contact-form" id="contact-form">
-        <label>Name <input name="name" maxlength="100" autocomplete="name" required></label>
-        <label>Email <input name="email" type="email" maxlength="200" autocomplete="email" required></label>
-        <label>Message <textarea name="message" rows="5" maxlength="5000" required></textarea></label>
-        <input class="contact-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn secondary" type="submit">Send</button>
-        <p class="contact-status" role="status"></p>
-      </form>
-    </section>
+    <div class="home-desk">
+      <div class="desk-title">
+        <div class="kicker">Circuits &middot; Robotics &middot; Algorithms &middot; Physics</div>
+      </div>
+
+      <div class="desk" id="desk">
+        <svg class="desk-wires" viewBox="0 0 1000 790" preserveAspectRatio="none" aria-hidden="true">
+          <g id="wires">
+            <path class="d-wire" d="M130,250 V110 H250"/>
+            <path class="d-wire" d="M340,110 H380"/>
+            <path class="d-wire" d="M675,235 V285"/>
+            <path class="d-wire" d="M675,285 H485 V350"/>
+            <path class="d-wire" d="M675,285 H835 V350"/>
+            <path class="d-wire" d="M485,690 V735"/>
+            <path class="d-wire" d="M835,690 V735 H775"/>
+            <path class="d-wire" d="M625,735 H130 V446"/>
+            <path class="d-flow" d="M130,250 V110 H250"/>
+            <path class="d-flow" d="M340,110 H380"/>
+            <path class="d-flow" d="M675,235 V285"/>
+            <path class="d-flow" d="M675,285 H485 V350"/>
+            <path class="d-flow" d="M675,285 H835 V350"/>
+            <path class="d-flow" d="M485,690 V735"/>
+            <path class="d-flow" d="M835,690 V735 H775"/>
+            <path class="d-flow" d="M625,735 H130 V446"/>
+          </g>
+          <circle class="d-node" cx="675" cy="285" r="7"/>
+          <circle class="d-node" cx="485" cy="735" r="6"/>
+          <circle class="d-node" cx="250" cy="110" r="7"/>
+          <circle class="d-node" cx="340" cy="110" r="7"/>
+          <g class="d-switch" id="desk-switch" transform="translate(0,10)" role="switch" aria-checked="false" tabindex="0" aria-label="Power switch: flip it to power the circuit">
+            <rect x="238" y="58" width="114" height="84" fill="transparent"/>
+            <rect class="d-base" x="244" y="88" width="102" height="24" rx="5"/>
+            <line class="d-lever" x1="256" y1="100" x2="334" y2="100" stroke-width="8" stroke-linecap="round"/>
+            <text class="d-switch-label" x="295" y="134" text-anchor="middle">power</text>
+          </g>
+        </svg>
+
+        <div class="d-ruler"></div>
+        <svg class="d-pencil" viewBox="0 0 30 180" aria-hidden="true"><rect x="5" y="22" width="20" height="130" fill="#f2c230" stroke="#b58b0c" stroke-width="2"/><rect x="5" y="22" width="20" height="14" fill="#c9ccd0" stroke="#9aa0a6" stroke-width="2"/><rect x="9" y="8" width="12" height="14" fill="#e98aa0" stroke="#b9566e" stroke-width="2"/><polygon points="5,152 25,152 15,178" fill="#efd3a6" stroke="#b58b0c" stroke-width="2"/><polygon points="12,168 18,168 15,178" fill="#3a3a3a"/></svg>
+        <span class="d-screw" style="left:1.6%;top:2.3%"></span>
+        <span class="d-screw" style="right:1.6%;top:2.3%"></span>
+        <span class="d-screw" style="left:1.6%;bottom:2.3%"></span>
+        <span class="d-screw" style="right:1.6%;bottom:2.3%"></span>
+
+        <div class="d-part d-battery">
+          <span class="d-sign d-plus">+</span><span class="d-sign d-minus">&minus;</span>
+          <h3>Neil Thella</h3>
+          <p>helping take problem all the way to invention</p>
+        </div>
+
+        <div class="d-part d-note">
+          <span class="d-tag">R1 &middot; about</span>
+          <p style="margin-top:0"><span class="d-who">Working with hardware takes grit!</span> After hosting unforgettable workshops these past 4 years, I've decided to publicly share my comprehensive curriculum for <a href="robotics-camp.html">Robotics</a> and <a href="circuits-camp.html">Circuits</a> camps/workshops.</p>
+          <p>Now, you can inspire people! Each "box" is a comprehensive playbook in running your own camp from collecting applications to running the awards ceremony. Everything is absolutely free for you to use so you can put your donations toward causes that matter. I also am available to provide additional support &amp; training.</p>
+        </div>
+
+        <a class="d-part d-led d-led-1" href="robotics-camp.html">
+          <span class="d-tag">LED 1</span>
+          <svg viewBox="0 0 100 70" aria-hidden="true"><circle class="d-glow" cx="50" cy="26" r="38"/><path class="d-dome" d="M22,50 V30 A28,28 0 0 1 78,30 V50 Z" stroke-linejoin="round"/><path d="M10,50 H90" stroke="#5a646c" stroke-width="5" stroke-linecap="round"/></svg>
+          <div class="d-kick">The Competition Rush</div>
+          <h3>LEGO Robotics Camp</h3>
+          <p>Students apply a modified design thinking process to complete robot missions by learning to code and apply abstract reasoning in developing attachments. They will prepare to compete in an FLL-style mock-tournament that showcases your camp and builds community.</p>
+          <span class="d-go">&rarr; view curriculum</span>
+        </a>
+
+        <a class="d-part d-led d-led-2" href="circuits-camp.html">
+          <span class="d-tag">LED 2</span>
+          <svg viewBox="0 0 100 70" aria-hidden="true"><circle class="d-glow" cx="50" cy="26" r="38"/><path class="d-dome" d="M22,50 V30 A28,28 0 0 1 78,30 V50 Z" stroke-linejoin="round"/><path d="M10,50 H90" stroke="#5a646c" stroke-width="5" stroke-linecap="round"/></svg>
+          <div class="d-kick">Engineering and Presenting</div>
+          <h3>ESP32 Circuits Camp</h3>
+          <p>Students will learn how to wire and code core ESP32 components together including LEDs, resistors, sensors and buttons in five sessions or less. After being assigned a real-world problem, this will culminate in a final project &amp; presentation where their circuit functions as a tangible prototype for a larger-scale solution.</p>
+          <span class="d-go">&rarr; view curriculum</span>
+        </a>
+
+        <a class="d-part d-contact" href="contact.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 6.5 9-6.5"/></svg>
+          get in touch
+        </a>
+      </div>
+    </div>
+
   </main>
 
+  <script src="desk.js"></script>
   <script src="footer.js?v=mail1"></script>
-  <script src="contact.js?v=1"></script>
-</body>
+  </body>
 </html>

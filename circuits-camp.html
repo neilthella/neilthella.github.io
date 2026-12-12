@@ -8,7 +8,7 @@
   <title>Circuits Camp — Neil Thella</title>
   <meta name="description" content="Circuits Camp: a hands-on curriculum in electronics and physics for aspiring engineers.">
   <script src="theme.js?v=ping1"></script>
-  <style>html { background: #f9f7f4; } html[data-theme="box"] { background: #17110d; }</style>
+  <style>html { background: #f9f7f4; } html[data-theme="box"] { background: #17110d; } html[data-theme="wrench"] { background: #ffffff; }</style>
   <link rel="stylesheet" href="styles.css?v=color1">
 </head>
 <body>
@@ -48,7 +48,6 @@
       <div class="note-grid">
         <div>
           <p>
-            <!-- PLACEHOLDER — replace with your real backstory -->
             It turns out people are willing to sit at a table with a circuit for hours a day if they feel and embrace the challenge. This one turned out to be much more expansive than I anticipated!
           </p>
           <p>
@@ -56,7 +55,6 @@
           </p>
         </div>
         <div class="quote-box">
-          <!-- PLACEHOLDER — swap in a real quote -->
           "When I started my first workshop I never imagined how many young minds it would go on to inspire."
         </div>
       </div>
@@ -81,53 +79,156 @@
     <section id="modules" data-sidebar="Modules">
       <h2>Modules</h2>
       <p class="section-sub">This works nicely as a week-long camp, but can also be a workshop with 3-6 recurring sessions.</p>
-      <ol class="module-list">
+      <p class="pcb-hint">tip: click a numbered pad to open that day&rsquo;s materials</p>
+      <div class="modules-split">
+      <ol class="module-list pcb" id="pcb">
         <li data-label="P">
-          <a class="module-badge" href="#materials" data-day="P">P</a>
+          <button type="button" class="module-badge" aria-expanded="false" aria-controls="pcb-detail-P" aria-label="Open day P materials">P</button>
           <h3>Introduction &amp; Orientation</h3>
           <p>Kickoff: What is STEM? What is a circuit? Introduce the roadmap along with your instructors and host organization.</p>
+          <div class="pcb-detail" id="pcb-detail-P" hidden><div class="curriculum-box" id="pcb-mat-P"></div></div>
         </li>
         <li data-label="1" class="has-art">
-          <a class="module-badge" href="#materials" data-day="1">1</a>
+          <button type="button" class="module-badge" aria-expanded="false" aria-controls="pcb-detail-1" aria-label="Open day 1 materials">1</button>
           <div class="module-art" data-art="led"></div>
           <div class="module-text">
             <h3>Power in Circuits, Coding Output</h3>
             <p>Introduction to electricity flow & grounding, and controlling them with GPIO pins.</p>
+          <div class="blink-lab" id="blink-lab">
+            <div class="bl-head">try it: blink four LEDs <small>(simulated &middot; MicroBlocks, shown as text)</small></div>
+            <div class="bl-body">
+              <div class="mb-code" aria-label="MicroBlocks program">
+                <div class="mb mb-hat">when started</div>
+                <div class="mb mb-var">set <span class="mb-var-ref">onTime</span> to <input id="bl-on" class="mb-input" type="number" min="50" max="3000" step="50" value="500" aria-label="Time each LED stays on, in milliseconds"></div>
+                <div class="mb mb-ctl">forever</div>
+                <div class="mb-c">
+                <div class="mb mb-pin">set digital pin <span class="mb-num">5</span> to <span class="mb-bool on"></span></div>
+                <div class="mb mb-ctl">wait <span class="mb-var-ref">onTime</span> millisecs</div>
+                <div class="mb mb-pin">set digital pin <span class="mb-num">5</span> to <span class="mb-bool off"></span></div>
+                <div class="mb mb-pin">set digital pin <span class="mb-num">18</span> to <span class="mb-bool on"></span></div>
+                <div class="mb mb-ctl">wait <span class="mb-var-ref">onTime</span> millisecs</div>
+                <div class="mb mb-pin">set digital pin <span class="mb-num">18</span> to <span class="mb-bool off"></span></div>
+                <div class="mb mb-pin">set digital pin <span class="mb-num">19</span> to <span class="mb-bool on"></span></div>
+                <div class="mb mb-ctl">wait <span class="mb-var-ref">onTime</span> millisecs</div>
+                <div class="mb mb-pin">set digital pin <span class="mb-num">19</span> to <span class="mb-bool off"></span></div>
+                <div class="mb mb-pin">set digital pin <span class="mb-num">21</span> to <span class="mb-bool on"></span></div>
+                <div class="mb mb-ctl">wait <span class="mb-var-ref">onTime</span> millisecs</div>
+                <div class="mb mb-pin">set digital pin <span class="mb-num">21</span> to <span class="mb-bool off"></span></div>
+                </div>
+              </div>
+              <div class="bl-out" id="bl-out"></div>
+            </div>
           </div>
+          </div>
+          <div class="pcb-detail" id="pcb-detail-1" hidden><div class="curriculum-box" id="pcb-mat-1"></div></div>
         </li>
         <li data-label="2" class="has-art">
-          <a class="module-badge" href="#materials" data-day="2">2</a>
+          <button type="button" class="module-badge" aria-expanded="false" aria-controls="pcb-detail-2" aria-label="Open day 2 materials">2</button>
           <div class="module-art" data-art="button"></div>
           <div class="module-text">
             <h3>Using Manual I/O to Power the Circuit</h3>
             <p>Input Introduction: How interruptions to current can be read to trigger other events.</p>
+          <div class="tl-lab" id="tl-lab">
+            <div class="tl-head">try it: red light, green light <small>(simulated &middot; MicroBlocks, shown as text)</small></div>
+            <div class="tl-body">
+              <div class="mb-code" aria-label="MicroBlocks program">
+                <div class="mb mb-hat">when started</div>
+                <div class="mb mb-var">set <span class="mb-var-ref">greenPin</span> to <span class="mb-num">21</span></div>
+                <div class="mb mb-var">set <span class="mb-var-ref">redPin</span> to <span class="mb-num">5</span></div>
+                <div class="mb mb-var">set <span class="mb-var-ref">buttonPin</span> to <span class="mb-num">4</span></div>
+                <div class="mb mb-var">set <span class="mb-var-ref">toggle</span> to <span class="mb-bool on"></span></div>
+                <div class="mb mb-ctl">forever</div>
+                <div class="mb-c">
+                  <div class="mb mb-ctl">wait <input id="tl-wait" class="mb-input" type="number" min="50" max="2000" step="50" value="200" aria-label="How often the loop checks the button, in milliseconds"> millisecs</div>
+                  <div class="mb mb-ctl">if <span class="mb-op">not</span> <span class="mb-read">read digital pin <span class="mb-var-ref">buttonPin</span> pull up</span></div>
+                  <div class="mb-c">
+                    <div class="mb mb-var">set <span class="mb-var-ref">toggle</span> to <span class="mb-op">not</span> <span class="mb-var-ref">toggle</span></div>
+                    <div class="mb mb-pin">set digital pin <span class="mb-var-ref">redPin</span> to <span class="mb-var-ref">toggle</span></div>
+                    <div class="mb mb-pin">set digital pin <span class="mb-var-ref">greenPin</span> to <span class="mb-op">not</span> <span class="mb-var-ref">toggle</span></div>
+                    <div class="mb mb-ctl">wait until <span class="mb-read">read digital pin <span class="mb-var-ref">buttonPin</span> pull up</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tl-out">
+                <svg class="tl-svg" viewBox="0 0 260 230" aria-label="ESP32 wired to a red LED, a green LED and a pedestrian button">
+                  <path class="tl-w tl-w-red" d="M104,72 C150,72 150,50 192,50"/>
+                  <path class="tl-w tl-w-green" d="M104,100 C150,100 150,94 192,94"/>
+                  <path class="tl-w tl-w-btn" d="M104,130 C150,130 150,172 192,172"/>
+                  <rect x="8" y="30" width="96" height="150" rx="6" fill="#20293a" stroke="#0e1520" stroke-width="3"/>
+                  <rect x="18" y="40" width="42" height="34" rx="3" fill="#cfd2d7" stroke="#8d9299" stroke-width="1.5"/>
+                  <path d="M25,50 h28 v8 h-28 v8 h28" fill="none" stroke="#d8b24a" stroke-width="2.4" stroke-linejoin="round"/>
+                  <text x="56" y="140" font-family="monospace" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">ESP32</text>
+                  <g font-family="monospace" font-size="9" fill="#9fb0c8" text-anchor="end"><text x="94" y="75">D5</text><text x="94" y="103">D21</text><text x="94" y="133">D4</text></g>
+                  <g fill="#d8b24a"><circle cx="104" cy="72" r="4"/><circle cx="104" cy="100" r="4"/><circle cx="104" cy="130" r="4"/></g>
+                  <rect x="192" y="14" width="50" height="116" rx="10" fill="#2b2f33" stroke="#111" stroke-width="2.5"/>
+                  <circle class="tl-lamp tl-lamp-red" cx="217" cy="50" r="16"/>
+                  <circle class="tl-lamp tl-lamp-green" cx="217" cy="94" r="16"/>
+                  <g class="tl-btn" id="tl-btn" tabindex="0" role="button" aria-label="Button: press to switch between red and green">
+                    <circle cx="217" cy="172" r="26" fill="transparent"/>
+                    <circle cx="217" cy="172" r="17" fill="#d9d9d9" stroke="#595959" stroke-width="3"/>
+                    <circle class="tl-knob" cx="217" cy="172" r="11" fill="#3a3a3a"/>
+                  </g>
+                  <text class="tl-sign" id="tl-sign" x="217" y="212" text-anchor="middle">STOP</text>
+                </svg>
+                <div class="tl-status" id="tl-status" role="status"></div>
+              </div>
+            </div>
           </div>
+          </div>
+          <div class="pcb-detail" id="pcb-detail-2" hidden><div class="curriculum-box" id="pcb-mat-2"></div></div>
         </li>
         <li data-label="3" class="has-art">
-          <a class="module-badge" href="#materials" data-day="3">3</a>
+          <button type="button" class="module-badge" aria-expanded="false" aria-controls="pcb-detail-3" aria-label="Open day 3 materials">3</button>
           <img class="module-art" src="images/circuits-module-3.png" alt="" loading="lazy">
           <div class="module-text">
             <h3>Using Sensors and Making Interpretations</h3>
             <p>Input Applications: Using other sensors (temperature, humidity, soil, pressure) and linking them with responses.</p>
+          <div class="mb-code mb-static" aria-label="MicroBlocks program">
+            <div class="mb mb-hat">when started</div>
+            <div class="mb mb-ctl">forever</div>
+            <div class="mb-c">
+              <div class="mb mb-ctl">if <span class="mb-read">read digital pin <span class="mb-num">4</span></span></div>
+              <div class="mb-c">
+                <div class="mb mb-pin">set digital pin <span class="mb-num">5</span> to <span class="mb-bool on"></span></div>
+              </div>
+              <div class="mb mb-ctl">else</div>
+              <div class="mb-c">
+                <div class="mb mb-pin">set digital pin <span class="mb-num">5</span> to <span class="mb-bool off"></span></div>
+              </div>
+            </div>
           </div>
+          <div class="sensor-kit" data-kit></div>
+          </div>
+          <div class="pcb-detail" id="pcb-detail-3" hidden><div class="curriculum-box" id="pcb-mat-3"></div></div>
         </li>
         <li data-label="4" class="has-art">
-          <a class="module-badge" href="#materials" data-day="4">4</a>
+          <button type="button" class="module-badge" aria-expanded="false" aria-controls="pcb-detail-4" aria-label="Open day 4 materials">4</button>
           <img class="module-art" src="images/circuits-module-4.png" alt="" loading="lazy">
           <div class="module-text">
             <h3>How the ESP32 Is Used in the Real World</h3>
             <p>Brainstorm ideas so the ESP32 and provided sensors can act as a prototype for a solution to a real-world problem.</p>
+          <div class="prompt-pick" role="group" aria-label="Day 4 prompts: pick one to build">
+            <button type="button" class="prompt" data-problem="bank" aria-pressed="true"><b>Prompt:</b> Break-ins targeting suburban banks in Winterthur, Switzerland are of concern. Especially at night, the bank needs to ensure that only authorized personnel are able to enter. Design a solution to improve the security of this bank and reduce the money lost to theft.</button>
+            <button type="button" class="prompt" data-problem="school" aria-pressed="false"><b>Prompt:</b> Quail Run Elementary School frequently experiences speeding problems in the school zone due to heavy bypass traffic. Design a solution to help promote the safety of students and keep traffic flow smooth and efficient.</button>
+            <button type="button" class="prompt" data-problem="flood" aria-pressed="false"><b>Prompt:</b> Flash flooding from sudden, intense downpours is a major safety hazard in Ellicott City, Maryland, because the historic downtown sits in a steep river valley where runoff rapidly overflows main streets before residents can react. Design a solution that ensures residents and farmers can better prepare for the storm before it occurs, and/or understand the conditions during the storm.</button>
           </div>
+          <div class="sensor-kit" data-kit></div>
+          </div>
+          <div class="pcb-detail" id="pcb-detail-4" hidden><div class="curriculum-box" id="pcb-mat-4"></div></div>
         </li>
         <li data-label="5" class="has-art">
-          <a class="module-badge" href="#materials" data-day="5">5</a>
+          <button type="button" class="module-badge" aria-expanded="false" aria-controls="pcb-detail-5" aria-label="Open day 5 materials">5</button>
           <img class="module-art" src="images/circuits-module-5.png" alt="" loading="lazy">
           <div class="module-text">
             <h3>How We Can Share and Present New Innovations</h3>
             <p>Apply presentation skills, which are growing increasingly important, to present prototypes to parents and a judge panel.</p>
+          <div class="sensor-kit" data-kit></div>
           </div>
+          <div class="pcb-detail" id="pcb-detail-5" hidden><div class="curriculum-box" id="pcb-mat-5"></div></div>
         </li>
       </ol>
+        <aside class="bench" id="bench" aria-label="Workbench"></aside>
+      </div>
     </section>
 
     <hr class="divider">
@@ -153,20 +254,107 @@
 
     <section id="materials" data-sidebar="Materials">
       <h2>Materials</h2>
-      <p class="section-sub">IN PROGRESS: I'm currently working on formatting the Circuits Camp resources to serve your workshop well! For now, check out the <a href="robotics-camp.html">Robotics Camp</a>!</p>
+      <p class="section-sub">IN PROGRESS: This doesn't include the typical "running the camp" yet, though most of those tips can be found in the Robotics Camp section. All materials are made by me unless otherwise indicated to the right of the slide.</p>
       <div class="curriculum-box" id="circuits-curriculum"></div>
     </section>
     <script src="curriculum.js"></script>
-    <!-- <script>
-      renderCurriculumNav("circuits-curriculum", [
-        { label: "P", title: "Introduction & Orientation", resources: [] },
-        { label: "1", title: "Power in Circuits, Coding Output", resources: [] },
-        { label: "2", title: "Using Manual I/O to Power the Circuit", resources: [] },
-        { label: "3", title: "Using Sensors and Making Interpretations", resources: [] },
-        { label: "4", title: "How the ESP32 Is Used in the Real World", resources: [] },
-        { label: "5", title: "How We Can Share and Present New Innovations", resources: [] },
-      ]);
-    </script> -->
+    <script>
+      var circuitsDays = [
+        { label: "P", title: "Introduction & Orientation", resources: [
+        {
+          label: "Orientation Slides",
+          type: "Slides",
+          count: 7,
+          description: "Introduce the camp to the parents and students!",
+          url: "https://docs.google.com/presentation/d/1NeINnxdyTP3zUeBq9-7sk4DYoGvGEJxpMhx97jfZL0Y/edit"
+        }] },
+        { label: "1", title: "Power in Circuits, Coding Output", resources: [
+          {
+            label: "Introduction to Circuits",
+            type: "Slides",
+            count: 25,
+            description: "Explore circuits",
+            url: "https://docs.google.com/presentation/d/1Nol3EK6meJJf2TKdYyN5PNOF00sSUkbPifz78J9T7DA/edit?slide=id.hc604cbb44ca1c21_0_809#slide=id.hc604cbb44ca1c21_0_809"
+          }
+        ] },
+        { label: "2", title: "Using Manual I/O to Power the Circuit", resources: [
+          {
+            label: "I/O Practice",
+            type: "Slides",
+            count: 17,
+            description: "Practice with buttons",
+            url: "https://docs.google.com/presentation/d/1QeVdo5Fc1JIp_T-A_phJZBlxC2v6j1PIzGPunYZ020A/edit?slide=id.h496649a091d26def_0_0#slide=id.h496649a091d26def_0_0"
+          },
+          {
+            label: "Day 2 Problem Set + Challenges",
+            type: "PDF",
+            url: "https://docs.google.com/document/d/1SoINTDIPJeErczpJT7H1VLUOd4-jBbOEKyEP5nM8Vr4/edit?usp=drive_link"
+          }
+        ] },
+        { label: "3", title: "Using Sensors and Making Interpretations", resources: [
+          {
+            label: "Introduction to Sensors",
+            type: "Slides",
+            count: 11,
+            description: "Practice with sensors",
+            url: "https://docs.google.com/presentation/d/1dpU_C_sfqhtoeePDLgtnrV2o1NQGGMseBb1vOwN5xpg/edit?slide=id.h72226fd2cf525879_0_0#slide=id.h72226fd2cf525879_0_0"
+          },
+          {
+            label: "Camp Final Problem Set + Challenges",
+            type: "PDF",
+            url: "https://docs.google.com/document/d/1WBjEl87gQoqugkAFZ3IdwUuHIT_FZ3zvpQzKqQZRAbE/edit?tab=t.0"
+          }
+        ] },
+        { label: "4", title: "How the ESP32 Is Used in the Real World", resources: [
+          {
+            label: "Final Project #1: Bank Theft",
+            type: "PDF",
+            description: "",
+            url: "https://docs.google.com/document/d/1sWNWbqI7DK54QEs-YzohA7MGoPhv7mlYKebP5ZGLdRc/edit?tab=t.0"
+          },
+          {
+            label: "Final Project #2: Traffic Safety",
+            type: "PDF",
+            description: "",
+            url: "https://docs.google.com/document/d/1jSwNk-ZwmJZcYUhpxtYxI61aTpiWsidYrpxJk4AKwuo/edit?tab=t.0"
+          },
+          {
+            label: "Final Project #3: Flash Flooding",
+            type: "PDF",
+            description: "",
+            url: "https://docs.google.com/document/d/1dMLU3jV-PJ-BhhIKGzlGpLT6QSIkm6kE_P29cc_uw54/edit?tab=t.0"
+          }
+        ] },
+        { label: "5", title: "How We Can Share and Present New Innovations", resources: [
+          {
+            label: "Final Project #1 (Rubric): Bank Theft",
+            type: "PDF",
+            description: "",
+            url: "https://docs.google.com/document/d/1dScXUqK8mLvJcDA5B_pUoUmpPt3fiYMEmmC6aOm66ZM/edit?usp=drive_link"
+          },
+          {
+            label: "Final Project #2 (Rubric): Traffic Safety",
+            type: "PDF",
+            description: "",
+            url: "https://docs.google.com/document/d/1l8eBOLVtZuYYTZuHfMHSjpMulutOr1dGBSsyVLZzI_s/edit?usp=drive_link"
+          },
+          {
+            label: "Final Project #3 (Rubric): Flash Flooding",
+            type: "PDF",
+            description: "",
+            url: "https://docs.google.com/document/d/1Oo4kS-ESdt6YpyhjOLjhFSvo2PLAklz79PTgM9zvUIo/edit?usp=drive_link"
+          }
+        ] },
+      ];
+
+      // the Materials section (tabs, like the Robotics Camp page)...
+      renderCurriculumNav("circuits-curriculum", circuitsDays, { scroll: true });
+
+      // ...and the same files again when you click a day's pad in the modules list
+      circuitsDays.forEach(function (day) {
+        renderCurriculumNav("pcb-mat-" + day.label, [day], { hideTabs: true });
+      });
+    </script>
     </div>
   </main>
 
@@ -181,6 +369,10 @@
   </script>
 
   <script src="circuits-art.js"></script>
+  <script src="pcb.js"></script>
+  <script src="bench.js"></script>
+  <script src="blink-lab.js"></script>
+  <script src="traffic-lab.js"></script>
   <script src="sidebar.js"></script>
   <script src="footer.js?v=mail1"></script>
 </body>

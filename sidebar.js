@@ -28,7 +28,7 @@
 
   var pageTitle = document.querySelector(".hero h1");
   side.innerHTML =
-    '<div class="sidebar-label"><span class="lbl-light">On this page</span><span class="lbl-box">In this box</span></div>' +
+    '<div class="sidebar-label"><span class="lbl-light">On this page</span><span class="lbl-box">In this box</span><span class="lbl-wrench">On the bench</span></div>' +
     (pageTitle ? '<a class="sidebar-title" href="#">' + escapeHtml(pageTitle.textContent) + "</a>" : "") +
     '<nav class="sidebar-links" aria-label="Page sections">' +
     items

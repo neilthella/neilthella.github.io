@@ -1,8 +1,9 @@
-// Theme switcher: "light" (default) or "box". Loaded in <head> so the saved
-// theme is applied before first paint (no flash). The switch itself is built
-// in nav.js; its look is driven by the html[data-theme] attribute.
+// Theme switcher: "wrench" (default), "light" or "box". Loaded in <head> so the
+// saved theme is applied before first paint (no flash). The switch itself is
+// built in nav.js; styling is driven by the html[data-theme] attribute.
 (function () {
   var KEY = "theme";
+  var THEMES = ["light", "box", "wrench"];
   var root = document.documentElement;
 
   function saved() {
@@ -14,26 +15,29 @@
   }
 
   function apply(theme) {
-    if (theme === "box") root.setAttribute("data-theme", "box");
-    else root.removeAttribute("data-theme");
+    if (theme === "box" || theme === "wrench") root.setAttribute("data-theme", theme);
+    else root.removeAttribute("data-theme"); // light mode is the unthemed base
   }
 
+  window.getTheme = function () {
+    var t = root.getAttribute("data-theme");
+    return THEMES.indexOf(t) > 0 ? t : "light";
+  };
+
   window.setTheme = function (theme) {
+    if (THEMES.indexOf(theme) < 0) theme = "light";
     apply(theme);
     try {
       localStorage.setItem(KEY, theme);
     } catch (e) {}
-    var toggles = document.querySelectorAll(".theme-toggle");
-    for (var i = 0; i < toggles.length; i++) {
-      toggles[i].setAttribute("aria-checked", theme === "box" ? "true" : "false");
+    var opts = document.querySelectorAll(".ts-opt");
+    for (var i = 0; i < opts.length; i++) {
+      opts[i].setAttribute("aria-pressed", opts[i].getAttribute("data-theme-value") === theme ? "true" : "false");
     }
   };
 
-  window.getTheme = function () {
-    return root.getAttribute("data-theme") === "box" ? "box" : "light";
-  };
-
-  apply(saved());
+  var initial = saved();
+  apply(THEMES.indexOf(initial) < 0 ? "wrench" : initial);
 })();
 
 // On the GitHub Pages copy, move visitors to neilthella.com when that server is online.

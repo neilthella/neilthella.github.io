@@ -1,0 +1,62 @@
+<!-- DISCLOSURE: AI was used in developing this website, however NO AI was used in the materials. The materials are human-made from trial and error after years of running camps and workshops. -->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Neil Thella</title>
+  <meta name="description" content="Get in touch with Neil Thella about running the Robotics or Circuits camps, training, or support.">
+  <script src="theme.js?v=ping1"></script>
+  <style>html { background: #f9f7f4; } html[data-theme="box"] { background: #17110d; } html[data-theme="wrench"] { background: #ffffff; }</style>
+  <link rel="stylesheet" href="styles.css?v=contact1">
+</head>
+<body>
+  <script src="nav.js"></script>
+
+  <main class="contact-page">
+    <div class="hero">
+      <div class="kicker">Questions &middot; Camps &middot; Training</div>
+      <h1>Contact</h1>
+      <p class="tagline">send a signal, I'll write back</p>
+    </div>
+
+    <div class="contact-grid">
+      <form class="contact-form contact-board" id="contact-form" data-state="idle">
+        <div class="board-tag">TX &middot; message</div>
+        <label>Name <input name="name" maxlength="100" autocomplete="name" required></label>
+        <label>Email <input name="email" type="email" maxlength="200" autocomplete="email" required></label>
+        <label>Message <textarea name="message" rows="6" maxlength="5000" required placeholder="Tell me about the camp you're planning, or what you'd like help with."></textarea></label>
+        <input class="contact-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="send-row">
+          <button class="btn primary" type="submit">Send</button>
+          <svg class="send-wire" viewBox="0 0 120 24" aria-hidden="true">
+            <path class="sw-line" d="M2 12 H78" />
+            <path class="sw-flow" d="M2 12 H78" />
+            <path class="sw-dome" d="M80 20 V12 A12 12 0 0 1 104 12 V20 Z" />
+            <path class="sw-base" d="M77 20 H107" />
+          </svg>
+          <p class="contact-status" role="status"></p>
+        </div>
+      </form>
+
+      <aside class="contact-side">
+        <a class="side-card" href="mailto:hello@nthella.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 6.5 9-6.5"/></svg>
+          <div><span class="side-kick">Prefer email?</span><strong>hello@nthella.com</strong></div>
+        </a>
+        <div class="side-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16.5 5.2a3.2 3.2 0 0 1 0 5.6M18 14.4c2 .8 3.2 2.7 3.2 5.6"/></svg>
+          <div><span class="side-kick">Running a camp?</span>I'm available for extra support and training for your Robotics or Circuits camp.</div>
+        </div>
+        <a class="side-card" href="https://neilthella.com/blog/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg>
+          <div><span class="side-kick">Read more</span>My blog <small>(server is not hosted 24/7)</small></div>
+        </a>
+      </aside>
+    </div>
+  </main>
+
+  <script src="contact.js?v=2"></script>
+</body>
+</html>
