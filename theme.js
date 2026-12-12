@@ -3,7 +3,7 @@
 // built in nav.js; styling is driven by the html[data-theme] attribute.
 (function () {
   var KEY = "theme";
-  var THEMES = ["light", "box", "wrench"];
+  var THEMES = ["wrench", "box", "light"];
   var root = document.documentElement;
 
   function saved() {
@@ -21,7 +21,7 @@
 
   window.getTheme = function () {
     var t = root.getAttribute("data-theme");
-    return THEMES.indexOf(t) > 0 ? t : "light";
+    return t === "box" || t === "wrench" ? t : "light";
   };
 
   window.setTheme = function (theme) {

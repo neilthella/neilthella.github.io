@@ -42,7 +42,7 @@
 
   var current = document.documentElement.getAttribute("data-theme") || "light";
   var switchHtml = '<div class="theme-switch" role="group" aria-label="Theme">';
-  ["light", "box", "wrench"].forEach(function (name) {
+  ["wrench", "box", "light"].forEach(function (name) {
     switchHtml +=
       '<button type="button" class="ts-opt" data-theme-value="' + name + '" aria-pressed="' + (name === current) + '" ' +
       'aria-label="' + labels[name] + '" title="' + labels[name] + '">' + icons[name] + "</button>";
