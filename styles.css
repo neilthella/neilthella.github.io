@@ -2063,3 +2063,10 @@ a.side-card:hover { border-color: var(--accent); transform: translateY(-2px); co
   .contact-board[data-state="sending"] .sw-flow { animation: none; }
   .side-card { transition: none; }
 }
+
+/* session-length pill sits to the right of the module title */
+.module-list h3 .tag-time {
+  margin-left: 10px;
+  vertical-align: 2px;
+  font-weight: 600;
+}
